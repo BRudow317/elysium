@@ -1,0 +1,33 @@
+[project]
+name = "pyscriptstack"
+version = "0.1.0"
+description = "Minimalist FastAPI + React Hybrid Monorepo"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[all]",
+    "sqlmodel",
+    "alembic",
+    "pydantic-settings",
+    "pyjwt",
+    "argon2-cffi",
+    "cryptography",
+    "loguru",
+    "uvicorn",
+]
+
+[tool.ruff]
+src = ["server", "."]
+line-length = 100
+select = ["E", "F", "I", "N", "UP", "B"] # Errors, Flake8, Isort, Naming, Upgrade, Bugbear
+
+[tool.ruff.lint]
+# Ignore circular imports for TYPE_CHECKING blocks
+ignore = ["F401"] 
+
+[tool.pytest.ini_options]
+testpaths = ["tests/server"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["server*"]
